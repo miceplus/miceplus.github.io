@@ -300,32 +300,179 @@
     .eq-body p { font-size: 13.5px; color: var(--muted); }
 
     /* History */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .year-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .year-tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .year-tab span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .year-tab:hover { border-color: var(--red); color: var(--red); }
+    .year-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .year-tab.active span { color: rgba(255, 255, 255, 0.85); }
+    .year-panel {
+      display: none;
+      margin-bottom: 32px;
+    }
+    .year-panel.active { display: block; }
+    .year-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .year-heading .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--red);
+      background: #fef2f2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
+      gap: 9px;
+      margin-bottom: 22px;
     }
     .tag {
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 8px 15px;
+      padding: 7px 14px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--slate);
+    }
+    .tag.highlight {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .led-feature {
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      align-items: stretch;
+    }
+    .led-feature img {
+      width: 100%;
+      height: 100%;
+      max-height: 290px;
+      object-fit: cover;
+    }
+    .led-feature-body {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .led-feature-body h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .led-feature-body .en {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .led-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+      list-style: none;
+      font-size: 14px;
+      color: var(--slate);
+    }
+    .led-specs li::before {
+      content: "• ";
+      color: var(--red);
+      font-weight: 800;
     }
     .gallery-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
-    .gallery-3 img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
+    .photo-card {
+      background: #fff;
       border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .photo-cap {
+      padding: 12px 14px;
+    }
+    .photo-cap strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .photo-cap span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     /* Contact */
@@ -447,13 +594,15 @@
 
     /* Responsive */
     @media (max-width: 860px) {
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid, .led-feature { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
       .grid-3, .gallery-3 { grid-template-columns: repeat(2, 1fr); }
       .nav-links a:not(.nav-cta) { display: none; }
       .hero-inner { padding: 72px 0 64px; }
+      .led-feature img { max-height: 260px; }
     }
     @media (max-width: 560px) {
-      .grid-3, .gallery-3, .form-row { grid-template-columns: 1fr; }
+      .grid-3, .gallery-3, .form-row, .led-specs, .stats-row { grid-template-columns: 1fr; }
       section { padding: 56px 0; }
       .info-row { grid-template-columns: 76px 1fr; }
     }
@@ -526,7 +675,7 @@
             </div>
             <div class="info-row">
               <div class="info-k">설립</div>
-              <div class="info-v">2016년 1월 (법인 전환 2023.09)</div>
+              <div class="info-v">2016년 1월 4일 (법인 전환 2023.09)</div>
             </div>
             <div class="info-row">
               <div class="info-k">대표번호</div>
@@ -562,15 +711,15 @@
           </div>
           <div class="card">
             <span class="card-num">02</span>
-            <h3>영상 시스템</h3>
-            <div class="en">Video</div>
-            <p>30,000 / 20,000 / 16,000 ANSI 고안시 프로젝터, 대형 스크린, LED TV, 심리스·와이드 스위처</p>
+            <h3>영상 · LED 시스템</h3>
+            <div class="en">Video &amp; LED Display</div>
+            <p>30,000 / 20,000 / 16,000 ANSI 고안시 프로젝터, 대형 스크린, LED 전광판·배너, LED TV, 심리스·와이드 스위처</p>
           </div>
           <div class="card">
             <span class="card-num">03</span>
-            <h3>중계 · 방송</h3>
-            <div class="en">Broadcasting</div>
-            <p>전문 방송 카메라, 6mm 캠코더, 지미집(Jimi Jib), 고화질 라이브 스위처 및 현장 실시간 중계 지원</p>
+            <h3>중계 · 방송 · 웨비나</h3>
+            <div class="en">Broadcasting &amp; Webinar</div>
+            <p>전문 방송 카메라, 6mm 캠코더, 지미집(Jimi Jib), 고화질 라이브 스위처, 브릿지 영상 제작 및 온·오프라인 하이브리드 송출</p>
           </div>
           <div class="card">
             <span class="card-num">04</span>
@@ -675,6 +824,22 @@
             </div>
           </div>
         </div>
+        <div class="led-feature">
+          <img src="assets/eq-led-banner.jpg" alt="LED 배너 설치 사례" loading="lazy" />
+          <div class="led-feature-body">
+            <span class="card-num" style="width: fit-content;">Featured Equipment</span>
+            <h3>LED 배너 (600 × 2000mm)</h3>
+            <div class="en">Eco-Friendly Modular LED Banner</div>
+            <ul class="led-specs">
+              <li>단독 사용부터 최대 6장 연결 구성</li>
+              <li>JPG · 동영상 재생 및 화면 분할 동시 송출</li>
+              <li>시간대별 재생목록 스케줄 변경 가능</li>
+              <li>친환경 회의를 위한 X배너 대체 솔루션</li>
+              <li>협소한 공간에도 간편한 LED 스크린 구현</li>
+              <li>기존 대형 LED 대비 합리적인 구축 비용</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -682,27 +847,337 @@
     <section id="history">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-label">History · Since 2016</div>
+          <div class="sec-label">Portfolio · 2016–2022</div>
           <h2>주요 수행 실적</h2>
-          <p>국내외 다양한 국제회의·포럼·박람회에서 MICE PLUS의 시스템을 운영했습니다.</p>
+          <p>2016년부터 2022년까지 국내외 국제회의·포럼·박람회·하이브리드 행사에서 MICE PLUS의 시스템을 운영했습니다. 연도 버튼을 눌러 상세 실적을 확인해 보세요.</p>
         </div>
-        <div class="tags">
-          <span class="tag">MSD Annual Meeting</span>
-          <span class="tag">APEC 2016 (Lima, Peru)</span>
-          <span class="tag">Rotary International Convention</span>
-          <span class="tag">UNCCD</span>
-          <span class="tag">The 10th Seoul ODA International Conference</span>
-          <span class="tag">The 4th Asia Think Tank Summit</span>
-          <span class="tag">2016 World Eco-Friendly Design Forum</span>
-          <span class="tag">MOPAN</span>
-          <span class="tag">WCCA · AFITA 2016</span>
-          <span class="tag">MMB 2016</span>
-          <span class="tag">Osong BioExcellence &amp; Biotech Fair</span>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num">2016~2022</div>
+            <div class="stat-label">누적 수행 실적</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">주요 행사 프로젝트</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">해외 3개국+</div>
+            <div class="stat-label">페루 · UAE · 미국 등</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Hybrid</div>
+            <div class="stat-label">온·오프라인 실시간 중계</div>
+          </div>
         </div>
+
+        <div class="year-tabs" role="tablist" aria-label="연도별 실적 필터">
+          <button type="button" class="year-tab active" data-year="2022" role="tab" aria-selected="true">2022<span>24</span></button>
+          <button type="button" class="year-tab" data-year="2021" role="tab" aria-selected="false">2021<span>33</span></button>
+          <button type="button" class="year-tab" data-year="2020" role="tab" aria-selected="false">2020<span>36</span></button>
+          <button type="button" class="year-tab" data-year="2019" role="tab" aria-selected="false">2019<span>37</span></button>
+          <button type="button" class="year-tab" data-year="2018" role="tab" aria-selected="false">2018<span>22</span></button>
+          <button type="button" class="year-tab" data-year="2017" role="tab" aria-selected="false">2017<span>24</span></button>
+          <button type="button" class="year-tab" data-year="2016" role="tab" aria-selected="false">2016<span>21</span></button>
+          <button type="button" class="year-tab" data-year="all" role="tab" aria-selected="false">전체 보기</button>
+        </div>
+
+        <div class="year-panel active" data-panel="2022">
+          <div class="year-heading">2022년 주요 실적 <span class="badge">24건</span></div>
+          <div class="tags">
+            <span class="tag highlight">제15차 세계산림총회 (코엑스)</span>
+            <span class="tag highlight">Green Climate Fund 2022</span>
+            <span class="tag highlight">한-UAE 수소협력 비즈니스 라운드테이블</span>
+            <span class="tag highlight">한-미 산업협력 포럼 (워싱턴)</span>
+            <span class="tag highlight">2022 필즈상 수상 기념 강연</span>
+            <span class="tag">8th ASEAN Defence Ministers' Meeting Plus</span>
+            <span class="tag">제15회 서울 ODA 국제회의</span>
+            <span class="tag">2022 MICE 정책포럼</span>
+            <span class="tag">코로나 백신 특허 설명회</span>
+            <span class="tag">대축적 산림입지토양도 심포지엄</span>
+            <span class="tag">1st Trilateral Youth Speech Contest</span>
+            <span class="tag">2022 충북 무역통상진흥시책설명회</span>
+            <span class="tag">2022 STEPI Global Symposium</span>
+            <span class="tag">기초의학 발전을 위한 심포지엄</span>
+            <span class="tag">대한수학회 KMO 1차</span>
+            <span class="tag">IFTC 2022</span>
+            <span class="tag">기초과학자를 위한 임상종양학 워크숍</span>
+            <span class="tag">2022 수원 마이스 정책포럼</span>
+            <span class="tag">제53회 개발협력포럼</span>
+            <span class="tag">학교 미세먼지관리 민관협의체 포럼</span>
+            <span class="tag">제8회 환황해포럼</span>
+            <span class="tag">항공우주포럼 &amp; 수출상담회</span>
+            <span class="tag">신교통문화 확산 실천다짐 및 토론회</span>
+            <span class="tag">제77주년 교정의 날 기념식</span>
+            <span class="tag">대중문화예술 제작 스태프대상 시상식</span>
+            <span class="tag">LG Display Let's 타운홀미팅</span>
+            <span class="tag">2022 국제입찰 컨퍼런스</span>
+            <span class="tag">2022 글로벌 공공 HR 컨퍼런스</span>
+            <span class="tag">아무르표범 보존 심포지엄</span>
+            <span class="tag">친환경 탄소중립 물류 컨퍼런스</span>
+            <span class="tag">2022 아시아 궁중음악과 춤의 전승</span>
+            <span class="tag">2022 경기도 글로벌스타트업 육성 성과보고회</span>
+          </div>
+        </div>
+
+        <div class="year-panel" data-panel="2021">
+          <div class="year-heading">2021년 주요 실적 <span class="badge">33건</span></div>
+          <div class="tags">
+            <span class="tag highlight">제14회 서울 ODA 국제회의</span>
+            <span class="tag highlight">NextRise 2021 (코엑스)</span>
+            <span class="tag highlight">2021 서울 국제금융 컨퍼런스</span>
+            <span class="tag highlight">2021 지속가능 북극포럼</span>
+            <span class="tag">2021 종양내과 온라인 세미나</span>
+            <span class="tag">ASEAN Defence Ministers' Meeting</span>
+            <span class="tag">안전속도 5030 실천 선포식</span>
+            <span class="tag">전국 시군구 남북교류협력 포럼</span>
+            <span class="tag">제6차 사회적 가치 법제 포럼</span>
+            <span class="tag">한-걸프 상공회의소 비즈니스 포럼</span>
+            <span class="tag">2021 중소벤처기업부 비전선포식</span>
+            <span class="tag">2050 탄소중립 울산 실현 포럼</span>
+            <span class="tag">먹는 물 수질기준관리 선진화 포럼</span>
+            <span class="tag">2021 IFTC 한중일 3국 협력 국제포럼</span>
+            <span class="tag">대한수학회 학술대회</span>
+            <span class="tag">금속재료학회 춘계 학술대회</span>
+            <span class="tag">제19차 국제암학회 정기 총회</span>
+            <span class="tag">공공외교 한미 정례회의</span>
+            <span class="tag">2021 한국해양과학 기술협의회 공동 심포지엄</span>
+            <span class="tag">중남미 화상 수출상담회</span>
+            <span class="tag">한-베트남 비즈니스 포럼</span>
+            <span class="tag">APEC 심화워크숍</span>
+            <span class="tag">스마트그리드 수출산업 정책 포럼</span>
+            <span class="tag">응용산업수학학회 학술대회</span>
+            <span class="tag">2021 수출바우처 매칭 페어</span>
+            <span class="tag">GYI 국제무역투자박람회</span>
+            <span class="tag">2021 서울금융위크</span>
+            <span class="tag">2021 사회적 가치 국제학술대회</span>
+            <span class="tag">제7차 사이버 안보 분과회의</span>
+            <span class="tag">한-OECD 25주년 기념 세미나</span>
+            <span class="tag">대기질 학회 세미나</span>
+            <span class="tag">한-CEPI 라운드테이블</span>
+            <span class="tag">대한수학회 연구발표회</span>
+            <span class="tag">2021 대한민국 콘텐츠 대상 시상식</span>
+            <span class="tag">TCS 10th Anniversary Symposium</span>
+          </div>
+        </div>
+
+        <div class="year-panel" data-panel="2020">
+          <div class="year-heading">2020년 주요 실적 <span class="badge">36건</span></div>
+          <div class="tags">
+            <span class="tag highlight">NextRise 2020</span>
+            <span class="tag highlight">2020 LG Display Launching</span>
+            <span class="tag highlight">2020 파리 K-Food Fair</span>
+            <span class="tag highlight">10th FEALAC (외교부)</span>
+            <span class="tag">국가균형발전 16주년 기념식</span>
+            <span class="tag">브랜드K 온라인 수출상담회</span>
+            <span class="tag">사회적 가치 법제포럼</span>
+            <span class="tag">KF Virtual Dialogue Series</span>
+            <span class="tag">K-City 혁신성장지원센터 착공식</span>
+            <span class="tag">2020 인구의 날 기념식</span>
+            <span class="tag">2020 한국해양과학 공동심포지엄</span>
+            <span class="tag">DMZ 평화관광정책 세미나</span>
+            <span class="tag">한중일 신인 만화가 콘테스트</span>
+            <span class="tag">2020 수출바우처 매칭페어</span>
+            <span class="tag">한국 수학 올림피아드</span>
+            <span class="tag">UAE-Kor MOU 체결식</span>
+            <span class="tag">대한수학회 연구발표회</span>
+            <span class="tag">EMS Korea</span>
+            <span class="tag">2020 법무부 교정의 날 기념식</span>
+            <span class="tag">첨단바이오 의학회</span>
+            <span class="tag">한중일 탄소배출가격 메커니즘</span>
+            <span class="tag">금속재료 추계 학술대회</span>
+            <span class="tag">KCC 주주총회</span>
+            <span class="tag">제46차 개발협력포럼</span>
+            <span class="tag">대한조선학회 추계 학술대회</span>
+            <span class="tag">2020 IFANS</span>
+            <span class="tag">2020 국제 온실가스 컨퍼런스</span>
+            <span class="tag">제약바이오 신흥시장 진출 전략 세미나</span>
+            <span class="tag">19th 한-인도 Strategic Dialogue</span>
+            <span class="tag">제25차 한-중 미래포럼</span>
+            <span class="tag">4대강 자연성 회복 세미나</span>
+            <span class="tag">제28차 한-일 포럼</span>
+            <span class="tag">한-중앙아시아 협력포럼</span>
+            <span class="tag">제8차 한중 공공외교포럼</span>
+            <span class="tag">2020 대한민국콘텐츠 대상 시상식</span>
+            <span class="tag">2020 연구산업 컨퍼런스</span>
+            <span class="tag">한-러 수교 30주년 기념 세미나</span>
+            <span class="tag">한-메콩 기업인 협의회 CEO 화상간담회</span>
+            <span class="tag">한국세라믹학회 춘계학술대회</span>
+            <span class="tag">육아골든벨 (서울시)</span>
+          </div>
+        </div>
+
+        <div class="year-panel" data-panel="2019">
+          <div class="year-heading">2019년 주요 실적 <span class="badge">37건</span></div>
+          <div class="tags">
+            <span class="tag highlight">ICAO 2019</span>
+            <span class="tag highlight">BIOKOREA 2019</span>
+            <span class="tag highlight">세계변호사대회</span>
+            <span class="tag highlight">SEOUL SMART CITY SUMMIT</span>
+            <span class="tag">ICTDebate 2019 1~4차</span>
+            <span class="tag">UN공조 국제세미나</span>
+            <span class="tag">대구 스마트시티</span>
+            <span class="tag">아슬라 심포지엄</span>
+            <span class="tag">균형발전 15주년</span>
+            <span class="tag">산림/임업 전망 발표대회</span>
+            <span class="tag">COA 2019</span>
+            <span class="tag">미국 First-generic 진출전략세미나</span>
+            <span class="tag">평화관광정책포럼</span>
+            <span class="tag">IPBC KOREA 2019</span>
+            <span class="tag">small regulatory RNAs</span>
+            <span class="tag">NECA 2019</span>
+            <span class="tag">제4회 머니투데이 제약바이오포럼</span>
+            <span class="tag">8th HTAsiaLink Annual</span>
+            <span class="tag">2019 360 SEOUL</span>
+            <span class="tag">광역알뜰교통카드</span>
+            <span class="tag">BKF 2019</span>
+            <span class="tag">한-스웨덴 비즈니스포럼</span>
+            <span class="tag">부산국제철도기술산업전</span>
+            <span class="tag">제24차 한중미래포럼</span>
+            <span class="tag">국제 남극지구과학 심포지엄</span>
+            <span class="tag">세계청소년야구선수권대회</span>
+            <span class="tag">방역대회</span>
+            <span class="tag">AOSPR 2019</span>
+            <span class="tag">SID 2019</span>
+            <span class="tag">한-베트남 FTA 성과확산</span>
+            <span class="tag">에어쇼 2019 본행사 및 만찬</span>
+            <span class="tag">아시아 원격탐사 ACRS 2019</span>
+            <span class="tag">동아시아 평화와 균형발전 국제포럼</span>
+            <span class="tag">2019 SDTF</span>
+            <span class="tag">아시아미래포럼</span>
+            <span class="tag">2019 세계해상교량학회</span>
+            <span class="tag">KGSF 2019</span>
+          </div>
+        </div>
+
+        <div class="year-panel" data-panel="2018">
+          <div class="year-heading">2018년 주요 실적 <span class="badge">22건</span></div>
+          <div class="tags">
+            <span class="tag highlight">평창올림픽 코리아하우스</span>
+            <span class="tag highlight">APEC 2018</span>
+            <span class="tag highlight">ARF 2018</span>
+            <span class="tag">2018 중국 국제수입박람회 설명회</span>
+            <span class="tag">BKF 2018</span>
+            <span class="tag">한-OSCE 2018</span>
+            <span class="tag">에너지포럼</span>
+            <span class="tag">재난의학회 학술대회</span>
+            <span class="tag">제5회 다링안심캠페인</span>
+            <span class="tag">BH 2018</span>
+            <span class="tag">한국은행 금융시장포럼</span>
+            <span class="tag">서울금융상담센터 5주년 기념식</span>
+            <span class="tag">KCR 2018</span>
+            <span class="tag">ODA 2018</span>
+            <span class="tag">서울바이오이코노미포럼</span>
+            <span class="tag">낙농총회 2018</span>
+            <span class="tag">스마트제로에너지시티 글로벌컨퍼런스</span>
+            <span class="tag">2018 교정의 날 기념식</span>
+            <span class="tag">관광항공포럼 2018</span>
+            <span class="tag">2018 생물학적체제 넷랩 워크숍</span>
+            <span class="tag">발명교육컨퍼런스</span>
+            <span class="tag">검은사막 업데이트 론칭</span>
+          </div>
+        </div>
+
+        <div class="year-panel" data-panel="2017">
+          <div class="year-heading">2017년 주요 실적 <span class="badge">24건</span></div>
+          <div class="tags">
+            <span class="tag highlight">APEC 2017</span>
+            <span class="tag highlight">한-OSCE 2017</span>
+            <span class="tag highlight">현대자동차 상용차 히어로 투어</span>
+            <span class="tag">교통안전체험교육센터 개소식</span>
+            <span class="tag">대통령선거인단 발대식</span>
+            <span class="tag">대장항문학회 50주년</span>
+            <span class="tag">한중일 공공외교포럼</span>
+            <span class="tag">KOPPEX 2017</span>
+            <span class="tag">한국은행 IARIW-BOK</span>
+            <span class="tag">한-쿠바 경협위</span>
+            <span class="tag">한국은행 금융시장포럼</span>
+            <span class="tag">장병청소년청년 통일안보 비전</span>
+            <span class="tag">교통의 날 기념식</span>
+            <span class="tag">K-City 착공식</span>
+            <span class="tag">제4차 산업혁명과 국제 세미나</span>
+            <span class="tag">IVCO 2017</span>
+            <span class="tag">내과학회 춘/추계 학술대회</span>
+            <span class="tag">대한수학회 춘/추계 학술대회</span>
+            <span class="tag">APEC 여성기업 리더스 포럼</span>
+            <span class="tag">무역의 날 기념식</span>
+            <span class="tag">2017 산림 ICT 컨퍼런스</span>
+            <span class="tag">GTI 국제무역박람회</span>
+            <span class="tag">G-FAIR KOREA</span>
+            <span class="tag">신해철 콘서트</span>
+          </div>
+        </div>
+
+        <div class="year-panel" data-panel="2016">
+          <div class="year-heading">2016년 주요 실적 <span class="badge">21건</span></div>
+          <div class="tags">
+            <span class="tag highlight">APEC 2016 (Lima, Peru)</span>
+            <span class="tag highlight">Rotary International Convention</span>
+            <span class="tag highlight">UNCCD</span>
+            <span class="tag highlight">The 10th Seoul ODA International Conference</span>
+            <span class="tag">MSD Annual Meeting</span>
+            <span class="tag">MMB 2016</span>
+            <span class="tag">MOPAN</span>
+            <span class="tag">2016 World Eco-Friendly Design Forum</span>
+            <span class="tag">The 4th Asia Think Tank Summit</span>
+            <span class="tag">WCCA · AFITA 2016</span>
+            <span class="tag">2016 Osong BioExcellence &amp; Biotech Fair</span>
+            <span class="tag">한반도 국제 포럼 2016</span>
+            <span class="tag">제71주년 교정의 날 기념식</span>
+            <span class="tag">민간 파트너십 개발재원 포럼</span>
+            <span class="tag">메가스터디 입시설명회 2017</span>
+            <span class="tag">제13회 하이테크페어 및 비즈니스 컨퍼런스</span>
+            <span class="tag">2016 국민대토론회</span>
+            <span class="tag">2016 탄소중립프로그램 성과보고 대회</span>
+            <span class="tag">모사 현실 포럼</span>
+            <span class="tag">제6차 한-카리브 고위급 포럼</span>
+            <span class="tag">2016 대한 내과 학회</span>
+          </div>
+        </div>
+
         <div class="gallery-3">
-          <img src="assets/history-1.jpg" alt="국제회의 및 컨벤션 현장 1" loading="lazy" />
-          <img src="assets/history-2.jpg" alt="국제회의 및 컨벤션 현장 2" loading="lazy" />
-          <img src="assets/history-3.jpg" alt="국제회의 및 컨벤션 현장 3" loading="lazy" />
+          <div class="photo-card">
+            <img src="assets/ev-asean-2022.jpg" alt="ASEAN Defence Ministers' Meeting Plus" loading="lazy" />
+            <div class="photo-cap">
+              <strong>ASEAN Defence Ministers' Meeting Plus</strong>
+              <span>국방부 · 서울 드래곤시티 호텔 · 2022.07</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/ev-aero-2022.jpg" alt="항공우주포럼 및 수출상담회" loading="lazy" />
+            <div class="photo-cap">
+              <strong>항공우주포럼 &amp; 수출상담회</strong>
+              <span>오프라인 · 라이브 중계 지원 · 2022.10</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/ev-startup-2022.jpg" alt="2022 경기도 글로벌스타트업 육성 성과보고회" loading="lazy" />
+            <div class="photo-cap">
+              <strong>경기도 글로벌스타트업 육성 성과보고회</strong>
+              <span>경기도 · 판교 스타트업캠퍼스 · 2022.12</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/ev-yellowsea-2022.jpg" alt="제8회 환황해포럼" loading="lazy" />
+            <div class="photo-cap">
+              <strong>제8회 환황해포럼</strong>
+              <span>충청남도 · 보령 머드테마파크 · 2022.08</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/ev-youth-2022.jpg" alt="1st Trilateral Youth Speech Contest" loading="lazy" />
+            <div class="photo-cap">
+              <strong>1st Trilateral Youth Speech Contest</strong>
+              <span>한중일 3국협력사무국 · 하이브리드 · 2022.02</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img src="assets/history-1.jpg" alt="국제회의 및 컨벤션 현장" loading="lazy" />
+            <div class="photo-cap">
+              <strong>국제회의 · 컨벤션 현장</strong>
+              <span>IT &amp; AV 통합 시스템 운영</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -789,6 +1264,35 @@
 
   <script>
     const TARGET_EMAIL = "zizi1205@miceplus.co.kr";
+
+    // Year-by-year portfolio filter tabs
+    const yearTabs = document.querySelectorAll(".year-tab");
+    const yearPanels = document.querySelectorAll(".year-panel");
+    // Dynamically update tab badge counts from rendered tags
+    yearTabs.forEach((tab) => {
+      const yr = tab.dataset.year;
+      if (yr === "all") return;
+      const panel = document.querySelector(`.year-panel[data-panel="${yr}"]`);
+      if (!panel) return;
+      const count = panel.querySelectorAll(".tag").length;
+      const span = tab.querySelector("span");
+      const badge = panel.querySelector(".year-heading .badge");
+      if (span) span.textContent = count;
+      if (badge) badge.textContent = `${count}건`;
+    });
+    yearTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.year;
+        yearTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        yearPanels.forEach((p) => {
+          p.classList.toggle("active", target === "all" || p.dataset.panel === target);
+        });
+      });
+    });
 
     document.getElementById("copyEmail").addEventListener("click", async () => {
       const btn = document.getElementById("copyEmail");
