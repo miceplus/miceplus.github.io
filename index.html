@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,13 +7,13 @@
   <meta name="naver-site-verification" content="3b031cd3f2901a9ff5f167fd4f49f581d5a67623" />
   <meta name="google-site-verification" content="vPO7ijTEXFI68L3gXIjvt02Pjw00SSbgPI9zccpppxU" />
   <title>MICE PLUS | 주식회사 마이스플러스</title>
-  <meta name="description" content="주식회사 마이스플러스(MICE PLUS) - 국제회의·컨벤션·전시·기업행사를 위한 IT & AV 장비 렌탈, 영상·중계·웨비나·동시통역·음향·조명·LED 배너 원스톱 지원." />
+  <meta name="description" content="MICE PLUS Co., Ltd. - One-stop IT & AV equipment rental and on-site technical support for international conferences, conventions, exhibitions, and corporate events." />
   <meta name="keywords" content="마이스플러스, MICE PLUS, 주식회사 마이스플러스, 국제회의 장비 렌탈, AV 장비 렌탈, IT 장비 렌탈, 동시통역 장비, LED 배너, 웨비나 중계" />
   <link rel="canonical" href="https://miceplus.co.kr/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="주식회사 마이스플러스 (MICE PLUS)" />
   <meta property="og:title" content="MICE PLUS | 주식회사 마이스플러스" />
-  <meta property="og:description" content="국제회의·컨벤션·전시·기업행사를 위한 IT & AV 장비 렌탈과 현장 기술 지원 원스톱 서비스." />
+  <meta property="og:description" content="One-stop IT & AV equipment rental and on-site technical support for MICE events." />
   <meta property="og:url" content="https://miceplus.co.kr/" />
   <meta property="og:image" content="https://miceplus.co.kr/assets/hero.jpg" />
   <script type="application/ld+json">
@@ -122,6 +122,40 @@
       transition: background 0.15s;
     }
     .nav-cta:hover { background: var(--red-dark); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active {
+      background: var(--dark);
+      color: #fff;
+    }
 
     /* Hero */
     .hero {
@@ -641,6 +675,12 @@
       .grid-3, .gallery-3, .form-row, .led-specs, .stats-row { grid-template-columns: 1fr; }
       section { padding: 56px 0; }
       .info-row { grid-template-columns: 76px 1fr; }
+      .nav { gap: 8px; }
+      .brand { padding: 4px 6px; }
+      .brand img { height: 22px; }
+      .nav-right { gap: 8px; }
+      .nav-cta { padding: 8px 12px; font-size: 12px; }
+      .lang-btn { padding: 5px 8px; font-size: 11px; }
     }
   </style>
 </head>
@@ -650,14 +690,20 @@
       <a href="#top" class="brand">
         <img src="assets/wordmark.png" alt="MICE PLUS" />
       </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#about">회사소개</a>
-        <a href="#services">사업영역</a>
-        <a href="#strength">강점</a>
-        <a href="#equipment">주요장비</a>
-        <a href="#history">주요실적</a>
-        <a href="#contact" class="nav-cta">문의하기</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main Menu">
+          <a href="#about" data-i18n="nav_about">About</a>
+          <a href="#services" data-i18n="nav_services">Services</a>
+          <a href="#strength" data-i18n="nav_strength">Strengths</a>
+          <a href="#equipment" data-i18n="nav_equipment">Equipment</a>
+          <a href="#history" data-i18n="nav_history">Portfolio</a>
+          <a href="#contact" class="nav-cta" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">KR</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -668,14 +714,14 @@
         <div class="hero-inner">
           <span class="eyebrow">Beyond Services</span>
           <h1>Quick, Easy, and <span>Professional</span></h1>
-          <div class="hero-sub">주식회사 마이스플러스 (MICE PLUS)</div>
-          <p>
-            국제회의·컨벤션·전시·기업행사를 위한 IT &amp; AV 장비 렌탈과 현장 기술 지원을 원스톱으로 제공합니다.<br />
-            1일 단기 행사부터 최대 2년 장기 프로젝트까지 최적의 시스템을 제안합니다.
+          <div class="hero-sub" data-i18n="hero_sub">MICE PLUS Co., Ltd.</div>
+          <p data-i18n-html="hero_desc">
+            One-stop IT &amp; AV equipment rental and on-site technical support for international conferences, conventions, exhibitions, and corporate events.<br />
+            We deliver tailored systems from 1-day events to long-term projects up to 2 years.
           </p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">문의사항 메일 보내기</a>
-            <a href="#services" class="btn btn-ghost">사업영역 살펴보기</a>
+            <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1">Send an Inquiry</a>
+            <a href="#services" class="btn btn-ghost" data-i18n="hero_cta2">Explore Services</a>
           </div>
         </div>
       </div>
@@ -686,14 +732,15 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-label">Who We Are</div>
-          <h2>회사 소개</h2>
+          <h2 data-i18n="about_title">About Us</h2>
         </div>
         <div class="about-grid">
           <div>
-            <p class="about-lead">
-              <strong>MICE PLUS</strong>는 회의(Meeting), 포상관광(Incentive), 컨벤션(Convention), 전시(Exhibition) 산업에 특화된
-              IT 및 시청각(AV) 장비 전문 렌탈 기업입니다. 노트북·PC·태블릿 등 IT 기기부터 대형 프로젝터, 중계·방송,
-              동시통역, 음향, 조명까지 행사 현장에 필요한 모든 시스템을 한 번에 지원합니다.
+            <p class="about-lead" data-i18n-html="about_lead">
+              <strong>MICE PLUS</strong> is a specialized IT &amp; AV equipment rental company dedicated to the
+              Meetings, Incentives, Conventions, and Exhibitions (MICE) industry. From laptops, PCs, and tablets to
+              high-lumen projectors, live broadcasting, simultaneous interpretation, audio, and lighting, we provide
+              every system your venue needs under one roof.
             </p>
             <p class="about-en">
               MICE PLUS provides short-term IT &amp; AV rental services on PC, Laptop, and AV equipment,
@@ -702,28 +749,28 @@
           </div>
           <div class="info-card">
             <div class="info-row">
-              <div class="info-k">회사명</div>
-              <div class="info-v">주식회사 마이스플러스 (MICE PLUS)</div>
+              <div class="info-k" data-i18n="info_company_k">Company</div>
+              <div class="info-v" data-i18n="info_company_v">MICE PLUS Co., Ltd.</div>
             </div>
             <div class="info-row">
-              <div class="info-k">대표이사</div>
-              <div class="info-v">허상문 (SANG-MOON HEO)</div>
+              <div class="info-k" data-i18n="info_ceo_k">CEO</div>
+              <div class="info-v" data-i18n="info_ceo_v">SANG-MOON HEO</div>
             </div>
             <div class="info-row">
-              <div class="info-k">설립</div>
-              <div class="info-v">2016년 1월 4일 (법인 전환 2023.09)</div>
+              <div class="info-k" data-i18n="info_est_k">Founded</div>
+              <div class="info-v" data-i18n="info_est_v">Jan 4, 2016 (Incorporated Sep 2023)</div>
             </div>
             <div class="info-row">
-              <div class="info-k">대표번호</div>
+              <div class="info-k" data-i18n="info_tel_k">Phone</div>
               <div class="info-v"><a href="tel:+82315276420">031-527-6420</a></div>
             </div>
             <div class="info-row">
-              <div class="info-k">이메일</div>
+              <div class="info-k" data-i18n="info_email_k">Email</div>
               <div class="info-v"><a href="mailto:zizi1205@miceplus.co.kr">zizi1205@miceplus.co.kr</a></div>
             </div>
             <div class="info-row">
-              <div class="info-k">주소</div>
-              <div class="info-v">경기 남양주시 진건읍 진건오남로390번길 58 (12129)</div>
+              <div class="info-k" data-i18n="info_addr_k">Address</div>
+              <div class="info-v" data-i18n="info_addr_v">58, Jingeononam-ro 390beon-gil, Jingeon-eup, Namyangju-si, Gyeonggi-do, Korea (12129)</div>
             </div>
           </div>
         </div>
@@ -735,45 +782,45 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-label">What We Do</div>
-          <h2>사업 영역 · One-Stop Rental Service</h2>
-          <p>행사의 규모와 목적에 맞춰 장비 선정부터 설치, 현장 운영, 철수까지 책임지고 지원합니다.</p>
+          <h2 data-i18n="srv_title">One-Stop Rental Service</h2>
+          <p data-i18n="srv_sub">From equipment selection and installation to on-site operation and teardown, we manage every detail to match your event scale and goals.</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <span class="card-num">01</span>
-            <h3>IT 장비 렌탈</h3>
+            <h3 data-i18n="srv1_t">IT Equipment Rental</h3>
             <div class="en">IT Products</div>
-            <p>노트북, 맥북 프로, 데스크톱, 워크스테이션, 태블릿 PC, A4 레이저·A3 컬러 프린터 등 행사 사무·등록 환경 구축</p>
+            <p data-i18n="srv1_d">Laptops, MacBook Pros, desktops, workstations, tablets, A4 laser &amp; A3 color printers for registration desks and event offices.</p>
           </div>
           <div class="card">
             <span class="card-num">02</span>
-            <h3>영상 · LED 시스템</h3>
+            <h3 data-i18n="srv2_t">Video &amp; LED Systems</h3>
             <div class="en">Video &amp; LED Display</div>
-            <p>30,000 / 20,000 / 16,000 ANSI 고안시 프로젝터, 대형 스크린, LED 전광판·배너, LED TV, 심리스·와이드 스위처</p>
+            <p data-i18n="srv2_d">30,000 / 20,000 / 16,000 ANSI high-lumen projectors, large screens, LED walls &amp; banners, LED TVs, and seamless/wide switchers.</p>
           </div>
           <div class="card">
             <span class="card-num">03</span>
-            <h3>중계 · 방송 · 웨비나</h3>
+            <h3 data-i18n="srv3_t">Broadcasting &amp; Webinar</h3>
             <div class="en">Broadcasting &amp; Webinar</div>
-            <p>전문 방송 카메라, 6mm 캠코더, 지미집(Jimi Jib), 고화질 라이브 스위처, 브릿지 영상 제작 및 온·오프라인 하이브리드 송출</p>
+            <p data-i18n="srv3_d">Broadcast cameras, 6mm camcorders, Jimi Jib cranes, HD live switchers, bridge video production, and hybrid live streaming.</p>
           </div>
           <div class="card">
             <span class="card-num">04</span>
-            <h3>동시통역 장비</h3>
+            <h3 data-i18n="srv4_t">Interpretation Equipment</h3>
             <div class="en">Interpretation Equipment</div>
-            <p>국제회의용 적외선(IR) 디지털 동시통역 시스템(Bosch Integrus), 통역 부스 및 수신기 일체</p>
+            <p data-i18n="srv4_d">Digital infrared (IR) simultaneous interpretation systems (Bosch Integrus), interpreter booths, and wireless receivers.</p>
           </div>
           <div class="card">
             <span class="card-num">05</span>
-            <h3>조명 시스템</h3>
+            <h3 data-i18n="srv5_t">Lighting Systems</h3>
             <div class="en">Lighting</div>
-            <p>무빙헤드·LED 등 무대 및 컨퍼런스 연출 조명, 현장 분위기에 맞춘 정밀 컨트롤</p>
+            <p data-i18n="srv5_d">Moving head and LED stage lighting for conferences and gala dinners, with precision scene control tailored to each program.</p>
           </div>
           <div class="card">
             <span class="card-num">06</span>
-            <h3>음향 · 회의 시스템</h3>
+            <h3 data-i18n="srv6_t">Audio &amp; Conference Systems</h3>
             <div class="en">Audio &amp; Conference</div>
-            <p>델리게이트(Delegate) 마이크 시스템, 메인 음향 콘솔, 큐라이트(Cue Light) 등 안정적인 회의 진행 지원</p>
+            <p data-i18n="srv6_d">Delegate microphone systems, digital mixing consoles, PA speakers, and cue light systems for seamless proceedings.</p>
           </div>
         </div>
       </div>
@@ -784,26 +831,26 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-label">Why Use MICE PLUS</div>
-          <h2>핵심 강점</h2>
+          <h2 data-i18n="str_title">Why Choose MICE PLUS</h2>
         </div>
         <div class="grid-3">
           <div class="card">
             <span class="card-num">Reliability</span>
-            <h3>검증된 전문성</h3>
+            <h3 data-i18n="str1_t">Proven Expertise</h3>
             <div class="en">10+ Years Experience</div>
-            <p>대형 국제회의·전시 현장에서 10년 이상 경력을 쌓은 전문 엔지니어가 안정적으로 시스템을 운영합니다.</p>
+            <p data-i18n="str1_d">Veteran engineers with over 10 years of experience at major international conferences and exhibitions ensure rock-solid execution.</p>
           </div>
           <div class="card">
             <span class="card-num">Flexibility</span>
-            <h3>유연한 현장 대응</h3>
+            <h3 data-i18n="str2_t">Flexible On-Site Support</h3>
             <div class="en">Tailored Solutions</div>
-            <p>행사의 규모, 장소, 돌발 변수에 상관없이 현장 상황과 참가자 니즈에 맞춘 최적의 구성을 제공합니다.</p>
+            <p data-i18n="str2_d">Regardless of scale, venue, or unexpected changes, we adapt quickly with optimal configurations built around your audience.</p>
           </div>
           <div class="card">
             <span class="card-num">Up-to-date</span>
-            <h3>최신 장비 라인업</h3>
+            <h3 data-i18n="str3_t">Up-to-date Fleet</h3>
             <div class="en">Top-of-the-line Systems</div>
-            <p>성공적인 행사 연출을 위해 지속적인 장비 관리와 업그레이드로 최상의 컨디션을 유지합니다.</p>
+            <p data-i18n="str3_d">Continuous maintenance and regular upgrades keep every unit in peak condition for reliable, modern event production.</p>
           </div>
         </div>
       </div>
@@ -814,49 +861,49 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-label">Rental Fleet</div>
-          <h2>주요 보유 장비</h2>
+          <h2 data-i18n="eq_title">Rental Equipment Fleet</h2>
         </div>
         <div class="grid-3">
           <div class="eq-card">
             <div class="eq-thumb contain"><img src="assets/eq-video.jpg" alt="고안시 프로젝터" /></div>
             <div class="eq-body">
-              <h3>고안시 프로젝터 · 영상</h3>
-              <p>30,000 / 20,000 / 16,000 ANSI 프로젝터, 대형 스크린, LED TV, 스위처</p>
+              <h3 data-i18n="eq1_t">High-Lumen Projectors &amp; Video</h3>
+              <p data-i18n="eq1_d">30,000 / 20,000 / 16,000 ANSI projectors, large screens, LED TVs, switchers</p>
             </div>
           </div>
           <div class="eq-card">
             <div class="eq-thumb light contain"><img src="assets/eq-broadcast.jpg" alt="라이브 스위처" /></div>
             <div class="eq-body">
-              <h3>중계 · 라이브 스위처</h3>
-              <p>고화질 라이브 스위처, 방송용 카메라, 캠코더, 지미집</p>
+              <h3 data-i18n="eq2_t">Live Broadcast &amp; Switchers</h3>
+              <p data-i18n="eq2_d">HD live switchers, broadcast cameras, camcorders, Jimi Jib cranes</p>
             </div>
           </div>
           <div class="eq-card">
             <div class="eq-thumb light contain"><img src="assets/eq-interp.jpg" alt="동시통역 시스템" /></div>
             <div class="eq-body">
-              <h3>동시통역 시스템</h3>
-              <p>Bosch Integrus 디지털 송신기·라디에이터·리시버·통역 데스크</p>
+              <h3 data-i18n="eq3_t">Interpretation Systems</h3>
+              <p data-i18n="eq3_d">Bosch Integrus digital transmitters, radiators, receivers, interpreter desks</p>
             </div>
           </div>
           <div class="eq-card">
             <div class="eq-thumb contain"><img src="assets/eq-lighting.jpg" alt="무대 조명" /></div>
             <div class="eq-body">
-              <h3>무대 · 연출 조명</h3>
-              <p>무빙헤드 조명 등 컨퍼런스·갈라디너 맞춤 조명</p>
+              <h3 data-i18n="eq4_t">Stage &amp; Event Lighting</h3>
+              <p data-i18n="eq4_d">Moving head lights and tailored setups for conferences &amp; gala dinners</p>
             </div>
           </div>
           <div class="eq-card">
             <div class="eq-thumb contain"><img src="assets/eq-audio.jpg" alt="음향 콘솔" /></div>
             <div class="eq-body">
-              <h3>음향 · 회의 콘솔</h3>
-              <p>디지털 믹싱 콘솔, 델리게이트 마이크, 큐라이트 시스템</p>
+              <h3 data-i18n="eq5_t">Audio &amp; Conference Consoles</h3>
+              <p data-i18n="eq5_d">Digital mixing consoles, delegate microphones, cue light systems</p>
             </div>
           </div>
           <div class="eq-card">
             <div class="eq-thumb light contain"><img src="assets/eq-laptop.jpg" alt="노트북 및 IT 장비" /></div>
             <div class="eq-body">
-              <h3>IT · 사무 장비</h3>
-              <p>노트북, 맥북 프로, 데스크톱, A4/A3 프린터 일체</p>
+              <h3 data-i18n="eq6_t">IT &amp; Office Equipment</h3>
+              <p data-i18n="eq6_d">Laptops, MacBook Pros, desktops, A4/A3 printers</p>
             </div>
           </div>
         </div>
@@ -864,15 +911,15 @@
           <img src="assets/eq-led-banner.jpg" alt="LED 배너 설치 사례" loading="lazy" />
           <div class="led-feature-body">
             <span class="card-num" style="width: fit-content;">Featured Equipment</span>
-            <h3>LED 배너 (600 × 2000mm)</h3>
+            <h3 data-i18n="led_t">LED Banner (600 × 2000mm)</h3>
             <div class="en">Eco-Friendly Modular LED Banner</div>
             <ul class="led-specs">
-              <li>단독 사용부터 최대 6장 연결 구성</li>
-              <li>JPG · 동영상 재생 및 화면 분할 동시 송출</li>
-              <li>시간대별 재생목록 스케줄 변경 가능</li>
-              <li>친환경 회의를 위한 X배너 대체 솔루션</li>
-              <li>협소한 공간에도 간편한 LED 스크린 구현</li>
-              <li>기존 대형 LED 대비 합리적인 구축 비용</li>
+              <li data-i18n="led_1">Standalone or modular linking up to 6 panels</li>
+              <li data-i18n="led_2">JPG, video playback &amp; split-screen display</li>
+              <li data-i18n="led_3">Scheduled playlists by time of day</li>
+              <li data-i18n="led_4">Eco-friendly replacement for disposable X-banners</li>
+              <li data-i18n="led_5">Compact LED display ideal for tight spaces</li>
+              <li data-i18n="led_6">Cost-effective vs. conventional large LED walls</li>
             </ul>
           </div>
         </div>
@@ -884,26 +931,26 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-label">Portfolio · 2016–2022</div>
-          <h2>주요 수행 실적</h2>
-          <p>2016년부터 2022년까지 국내외 국제회의·포럼·박람회·하이브리드 행사에서 MICE PLUS의 시스템을 운영했습니다. 연도 버튼을 눌러 상세 실적을 확인해 보세요.</p>
+          <h2 data-i18n="pf_title">Selected Portfolio</h2>
+          <p data-i18n="pf_sub">From 2016 to 2022, MICE PLUS powered international conferences, forums, exhibitions, and hybrid events in Korea and abroad. Select a year to explore projects.</p>
         </div>
 
         <div class="stats-row">
           <div class="stat-box">
             <div class="stat-num">2016~2022</div>
-            <div class="stat-label">누적 수행 실적</div>
+            <div class="stat-label" data-i18n="st1_l">Track Record</div>
           </div>
           <div class="stat-box">
             <div class="stat-num">200+</div>
-            <div class="stat-label">주요 행사 프로젝트</div>
+            <div class="stat-label" data-i18n="st2_l">Major Projects</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">해외 3개국+</div>
-            <div class="stat-label">페루 · UAE · 미국 등</div>
+            <div class="stat-num" data-i18n="st3_n">3+ Countries</div>
+            <div class="stat-label" data-i18n="st3_l">Peru · UAE · USA &amp; more</div>
           </div>
           <div class="stat-box">
             <div class="stat-num">Hybrid</div>
-            <div class="stat-label">온·오프라인 실시간 중계</div>
+            <div class="stat-label" data-i18n="st4_l">Live Hybrid Streaming</div>
           </div>
         </div>
 
@@ -915,11 +962,11 @@
           <button type="button" class="year-tab" data-year="2018" role="tab" aria-selected="false">2018<span>22</span></button>
           <button type="button" class="year-tab" data-year="2017" role="tab" aria-selected="false">2017<span>24</span></button>
           <button type="button" class="year-tab" data-year="2016" role="tab" aria-selected="false">2016<span>21</span></button>
-          <button type="button" class="year-tab" data-year="all" role="tab" aria-selected="false">전체 보기</button>
+          <button type="button" class="year-tab" data-year="all" role="tab" aria-selected="false" data-i18n="tab_all">All Years</button>
         </div>
 
         <div class="year-panel active" data-panel="2022">
-          <div class="year-heading">2022년 주요 실적 <span class="badge">24건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2022">2022 Highlights</span> <span class="badge">32</span></div>
           <div class="tags">
             <span class="tag highlight">제15차 세계산림총회 (코엑스)</span>
             <span class="tag highlight">Green Climate Fund 2022</span>
@@ -957,7 +1004,7 @@
         </div>
 
         <div class="year-panel" data-panel="2021">
-          <div class="year-heading">2021년 주요 실적 <span class="badge">33건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2021">2021 Highlights</span> <span class="badge">35</span></div>
           <div class="tags">
             <span class="tag highlight">제14회 서울 ODA 국제회의</span>
             <span class="tag highlight">NextRise 2021 (코엑스)</span>
@@ -998,7 +1045,7 @@
         </div>
 
         <div class="year-panel" data-panel="2020">
-          <div class="year-heading">2020년 주요 실적 <span class="badge">36건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2020">2020 Highlights</span> <span class="badge">40</span></div>
           <div class="tags">
             <span class="tag highlight">NextRise 2020</span>
             <span class="tag highlight">2020 LG Display Launching</span>
@@ -1044,7 +1091,7 @@
         </div>
 
         <div class="year-panel" data-panel="2019">
-          <div class="year-heading">2019년 주요 실적 <span class="badge">37건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2019">2019 Highlights</span> <span class="badge">37</span></div>
           <div class="tags">
             <span class="tag highlight">ICAO 2019</span>
             <span class="tag highlight">BIOKOREA 2019</span>
@@ -1087,7 +1134,7 @@
         </div>
 
         <div class="year-panel" data-panel="2018">
-          <div class="year-heading">2018년 주요 실적 <span class="badge">22건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2018">2018 Highlights</span> <span class="badge">22</span></div>
           <div class="tags">
             <span class="tag highlight">평창올림픽 코리아하우스</span>
             <span class="tag highlight">APEC 2018</span>
@@ -1115,7 +1162,7 @@
         </div>
 
         <div class="year-panel" data-panel="2017">
-          <div class="year-heading">2017년 주요 실적 <span class="badge">24건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2017">2017 Highlights</span> <span class="badge">24</span></div>
           <div class="tags">
             <span class="tag highlight">APEC 2017</span>
             <span class="tag highlight">한-OSCE 2017</span>
@@ -1145,7 +1192,7 @@
         </div>
 
         <div class="year-panel" data-panel="2016">
-          <div class="year-heading">2016년 주요 실적 <span class="badge">21건</span></div>
+          <div class="year-heading"><span data-i18n="yh_2016">2016 Highlights</span> <span class="badge">21</span></div>
           <div class="tags">
             <span class="tag highlight">APEC 2016 (Lima, Peru)</span>
             <span class="tag highlight">Rotary International Convention</span>
@@ -1176,42 +1223,42 @@
             <img src="assets/ev-asean-2022.jpg" alt="ASEAN Defence Ministers' Meeting Plus" loading="lazy" />
             <div class="photo-cap">
               <strong>ASEAN Defence Ministers' Meeting Plus</strong>
-              <span>국방부 · 서울 드래곤시티 호텔 · 2022.07</span>
+              <span data-i18n="gal1_s">Ministry of National Defense · Seoul Dragon City · Jul 2022</span>
             </div>
           </div>
           <div class="photo-card">
             <img src="assets/ev-aero-2022.jpg" alt="항공우주포럼 및 수출상담회" loading="lazy" />
             <div class="photo-cap">
-              <strong>항공우주포럼 &amp; 수출상담회</strong>
-              <span>오프라인 · 라이브 중계 지원 · 2022.10</span>
+              <strong data-i18n="gal2_t">Aerospace Forum &amp; Export Consultation</strong>
+              <span data-i18n="gal2_s">On-site &amp; Live Streaming · Oct 2022</span>
             </div>
           </div>
           <div class="photo-card">
             <img src="assets/ev-startup-2022.jpg" alt="2022 경기도 글로벌스타트업 육성 성과보고회" loading="lazy" />
             <div class="photo-cap">
-              <strong>경기도 글로벌스타트업 육성 성과보고회</strong>
-              <span>경기도 · 판교 스타트업캠퍼스 · 2022.12</span>
+              <strong data-i18n="gal3_t">Gyeonggi Global Startup Showcase</strong>
+              <span data-i18n="gal3_s">Gyeonggi Province · Pangyo Startup Campus · Dec 2022</span>
             </div>
           </div>
           <div class="photo-card">
             <img src="assets/ev-yellowsea-2022.jpg" alt="제8회 환황해포럼" loading="lazy" />
             <div class="photo-cap">
-              <strong>제8회 환황해포럼</strong>
-              <span>충청남도 · 보령 머드테마파크 · 2022.08</span>
+              <strong data-i18n="gal4_t">8th Pan-Yellow Sea Forum</strong>
+              <span data-i18n="gal4_s">Chungnam Province · Boryeong Mud Theme Park · Aug 2022</span>
             </div>
           </div>
           <div class="photo-card">
             <img src="assets/ev-youth-2022.jpg" alt="1st Trilateral Youth Speech Contest" loading="lazy" />
             <div class="photo-cap">
               <strong>1st Trilateral Youth Speech Contest</strong>
-              <span>한중일 3국협력사무국 · 하이브리드 · 2022.02</span>
+              <span data-i18n="gal5_s">Trilateral Cooperation Secretariat · Hybrid · Feb 2022</span>
             </div>
           </div>
           <div class="photo-card">
             <img src="assets/history-1.jpg" alt="국제회의 및 컨벤션 현장" loading="lazy" />
             <div class="photo-cap">
-              <strong>국제회의 · 컨벤션 현장</strong>
-              <span>IT &amp; AV 통합 시스템 운영</span>
+              <strong data-i18n="gal6_t">International Conferences &amp; Conventions</strong>
+              <span data-i18n="gal6_s">Integrated IT &amp; AV System Operations</span>
             </div>
           </div>
         </div>
@@ -1223,28 +1270,28 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-label">Contact Us</div>
-          <h2>문의사항 메일 보내기</h2>
-          <p>장비 견적, 행사 기술 지원 등 궁금한 내용을 남겨 주시면 빠르게 회신드리겠습니다.</p>
+          <h2 data-i18n="ct_title">Send an Inquiry</h2>
+          <p data-i18n="ct_sub">Request a quote or ask about technical support for your upcoming event — we will respond promptly.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-box">
-            <h3>MICE PLUS 문의처</h3>
-            <p>메일 또는 전화로 편하게 연락 주세요.</p>
+            <h3 data-i18n="ct_box_t">MICE PLUS Contact</h3>
+            <p data-i18n="ct_box_s">Reach out anytime by email or phone.</p>
             <div class="c-item">
-              <div class="c-label">이메일 (Inquiry)</div>
+              <div class="c-label" data-i18n="ct_email_l">Email (Inquiry)</div>
               <div class="c-value">
                 <a href="mailto:zizi1205@miceplus.co.kr">zizi1205@miceplus.co.kr</a>
-                <button type="button" class="copy-btn" id="copyEmail">복사</button>
+                <button type="button" class="copy-btn" id="copyEmail" data-i18n="ct_copy">Copy</button>
               </div>
             </div>
             <div class="c-item">
-              <div class="c-label">대표전화 (Tel)</div>
+              <div class="c-label" data-i18n="ct_tel_l">Phone (Tel)</div>
               <div class="c-value"><a href="tel:+82315276420">031-527-6420</a></div>
             </div>
             <div class="c-item">
-              <div class="c-label">주소 (Address)</div>
-              <div class="c-value" style="font-weight: 500; font-size: 13.5px;">
-                경기 남양주시 진건읍 진건오남로390번길 58 (12129)
+              <div class="c-label" data-i18n="ct_addr_l">Address</div>
+              <div class="c-value" style="font-weight: 500; font-size: 13.5px;" data-i18n="info_addr_v">
+                58, Jingeononam-ro 390beon-gil, Jingeon-eup, Namyangju-si, Gyeonggi-do, Korea (12129)
               </div>
             </div>
           </div>
@@ -1252,34 +1299,34 @@
           <form class="inquiry" id="inquiryForm">
             <div class="form-row">
               <div class="field">
-                <label for="senderName">회사명 / 성함 *</label>
-                <input id="senderName" name="name" type="text" placeholder="예: 홍길동 / OO기획" required />
+                <label for="senderName" data-i18n="f_name_l">Company / Name *</label>
+                <input id="senderName" name="name" type="text" placeholder="e.g., Jane Doe / ABC Events" data-i18n-ph="f_name_ph" required />
               </div>
               <div class="field">
-                <label for="senderPhone">연락처</label>
-                <input id="senderPhone" name="phone" type="tel" placeholder="예: 010-1234-5678" />
+                <label for="senderPhone" data-i18n="f_phone_l">Phone</label>
+                <input id="senderPhone" name="phone" type="tel" placeholder="e.g., +82-10-1234-5678" data-i18n-ph="f_phone_ph" />
               </div>
             </div>
             <div class="form-row">
               <div class="field">
-                <label for="senderEmail">회신 이메일 *</label>
+                <label for="senderEmail" data-i18n="f_email_l">Reply Email *</label>
                 <input id="senderEmail" name="email" type="email" placeholder="example@company.co.kr" required />
               </div>
               <div class="field">
-                <label for="eventDate">행사 일정 / 장소</label>
-                <input id="eventDate" name="event" type="text" placeholder="예: 2027년 3월 10일 / 코엑스" />
+                <label for="eventDate" data-i18n="f_event_l">Event Date / Venue</label>
+                <input id="eventDate" name="event" type="text" placeholder="e.g., March 10, 2027 / COEX Seoul" data-i18n-ph="f_event_ph" />
               </div>
             </div>
             <div class="field">
-              <label for="message">문의 내용 *</label>
-              <textarea id="message" name="message" placeholder="필요한 장비, 대략적인 수량, 기간 등을 적어 주세요." required></textarea>
+              <label for="message" data-i18n="f_msg_l">Message *</label>
+              <textarea id="message" name="message" placeholder="Please share required equipment, estimated quantities, and event dates." data-i18n-ph="f_msg_ph" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
-              zizi1205@miceplus.co.kr로 메일 보내기
+            <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="f_submit">
+              Send Email to zizi1205@miceplus.co.kr
             </button>
-            <p class="form-note">
-              버튼을 누르면 사용 중인 메일 앱이 작성 내용이 채워진 상태로 열립니다.
-              메일 앱이 열리지 않는 경우 왼쪽 이메일 주소를 복사해 보내 주세요.
+            <p class="form-note" data-i18n="f_note">
+              Clicking the button opens your default mail app pre-filled with your inquiry.
+              If your mail app does not open, please copy the email address on the left and send directly.
             </p>
             <p class="form-status" id="formStatus"></p>
           </form>
@@ -1292,30 +1339,309 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/logo.png" alt="MICE PLUS logo" />
-        <span>주식회사 마이스플러스 (MICE PLUS)</span>
+        <span data-i18n="footer_name">MICE PLUS Co., Ltd.</span>
       </div>
-      <div>© 2027 MICE PLUS. All rights reserved. · 사업자등록번호 406-87-03002</div>
+      <div data-i18n="footer_copy">© 2027 MICE PLUS. All rights reserved. · Business Reg. 406-87-03002</div>
     </div>
   </footer>
 
   <script>
     const TARGET_EMAIL = "zizi1205@miceplus.co.kr";
 
-    // Year-by-year portfolio filter tabs
+    const I18N = {
+      en: {
+        nav_about: "About",
+        nav_services: "Services",
+        nav_strength: "Strengths",
+        nav_equipment: "Equipment",
+        nav_history: "Portfolio",
+        nav_contact: "Contact",
+        hero_sub: "MICE PLUS Co., Ltd.",
+        hero_desc: "One-stop IT &amp; AV equipment rental and on-site technical support for international conferences, conventions, exhibitions, and corporate events.<br />We deliver tailored systems from 1-day events to long-term projects up to 2 years.",
+        hero_cta1: "Send an Inquiry",
+        hero_cta2: "Explore Services",
+        about_title: "About Us",
+        about_lead: "<strong>MICE PLUS</strong> is a specialized IT &amp; AV equipment rental company dedicated to the Meetings, Incentives, Conventions, and Exhibitions (MICE) industry. From laptops, PCs, and tablets to high-lumen projectors, live broadcasting, simultaneous interpretation, audio, and lighting, we provide every system your venue needs under one roof.",
+        info_company_k: "Company",
+        info_company_v: "MICE PLUS Co., Ltd.",
+        info_ceo_k: "CEO",
+        info_ceo_v: "SANG-MOON HEO",
+        info_est_k: "Founded",
+        info_est_v: "Jan 4, 2016 (Incorporated Sep 2023)",
+        info_tel_k: "Phone",
+        info_email_k: "Email",
+        info_addr_k: "Address",
+        info_addr_v: "58, Jingeononam-ro 390beon-gil, Jingeon-eup, Namyangju-si, Gyeonggi-do, Korea (12129)",
+        srv_title: "One-Stop Rental Service",
+        srv_sub: "From equipment selection and installation to on-site operation and teardown, we manage every detail to match your event scale and goals.",
+        srv1_t: "IT Equipment Rental",
+        srv1_d: "Laptops, MacBook Pros, desktops, workstations, tablets, A4 laser & A3 color printers for registration desks and event offices.",
+        srv2_t: "Video & LED Systems",
+        srv2_d: "30,000 / 20,000 / 16,000 ANSI high-lumen projectors, large screens, LED walls & banners, LED TVs, and seamless/wide switchers.",
+        srv3_t: "Broadcasting & Webinar",
+        srv3_d: "Broadcast cameras, 6mm camcorders, Jimi Jib cranes, HD live switchers, bridge video production, and hybrid live streaming.",
+        srv4_t: "Interpretation Equipment",
+        srv4_d: "Digital infrared (IR) simultaneous interpretation systems (Bosch Integrus), interpreter booths, and wireless receivers.",
+        srv5_t: "Lighting Systems",
+        srv5_d: "Moving head and LED stage lighting for conferences and gala dinners, with precision scene control tailored to each program.",
+        srv6_t: "Audio & Conference Systems",
+        srv6_d: "Delegate microphone systems, digital mixing consoles, PA speakers, and cue light systems for seamless proceedings.",
+        str_title: "Why Choose MICE PLUS",
+        str1_t: "Proven Expertise",
+        str1_d: "Veteran engineers with over 10 years of experience at major international conferences and exhibitions ensure rock-solid execution.",
+        str2_t: "Flexible On-Site Support",
+        str2_d: "Regardless of scale, venue, or unexpected changes, we adapt quickly with optimal configurations built around your audience.",
+        str3_t: "Up-to-date Fleet",
+        str3_d: "Continuous maintenance and regular upgrades keep every unit in peak condition for reliable, modern event production.",
+        eq_title: "Rental Equipment Fleet",
+        eq1_t: "High-Lumen Projectors & Video",
+        eq1_d: "30,000 / 20,000 / 16,000 ANSI projectors, large screens, LED TVs, switchers",
+        eq2_t: "Live Broadcast & Switchers",
+        eq2_d: "HD live switchers, broadcast cameras, camcorders, Jimi Jib cranes",
+        eq3_t: "Interpretation Systems",
+        eq3_d: "Bosch Integrus digital transmitters, radiators, receivers, interpreter desks",
+        eq4_t: "Stage & Event Lighting",
+        eq4_d: "Moving head lights and tailored setups for conferences & gala dinners",
+        eq5_t: "Audio & Conference Consoles",
+        eq5_d: "Digital mixing consoles, delegate microphones, cue light systems",
+        eq6_t: "IT & Office Equipment",
+        eq6_d: "Laptops, MacBook Pros, desktops, A4/A3 printers",
+        led_t: "LED Banner (600 × 2000mm)",
+        led_1: "Standalone or modular linking up to 6 panels",
+        led_2: "JPG, video playback & split-screen display",
+        led_3: "Scheduled playlists by time of day",
+        led_4: "Eco-friendly replacement for disposable X-banners",
+        led_5: "Compact LED display ideal for tight spaces",
+        led_6: "Cost-effective vs. conventional large LED walls",
+        pf_title: "Selected Portfolio",
+        pf_sub: "From 2016 to 2022, MICE PLUS powered international conferences, forums, exhibitions, and hybrid events in Korea and abroad. Select a year to explore projects.",
+        st1_l: "Track Record",
+        st2_l: "Major Projects",
+        st3_n: "3+ Countries",
+        st3_l: "Peru · UAE · USA & more",
+        st4_l: "Live Hybrid Streaming",
+        tab_all: "All Years",
+        yh_2022: "2022 Highlights",
+        yh_2021: "2021 Highlights",
+        yh_2020: "2020 Highlights",
+        yh_2019: "2019 Highlights",
+        yh_2018: "2018 Highlights",
+        yh_2017: "2017 Highlights",
+        yh_2016: "2016 Highlights",
+        gal1_s: "Ministry of National Defense · Seoul Dragon City · Jul 2022",
+        gal2_t: "Aerospace Forum & Export Consultation",
+        gal2_s: "On-site & Live Streaming · Oct 2022",
+        gal3_t: "Gyeonggi Global Startup Showcase",
+        gal3_s: "Gyeonggi Province · Pangyo Startup Campus · Dec 2022",
+        gal4_t: "8th Pan-Yellow Sea Forum",
+        gal4_s: "Chungnam Province · Boryeong Mud Theme Park · Aug 2022",
+        gal5_s: "Trilateral Cooperation Secretariat · Hybrid · Feb 2022",
+        gal6_t: "International Conferences & Conventions",
+        gal6_s: "Integrated IT & AV System Operations",
+        ct_title: "Send an Inquiry",
+        ct_sub: "Request a quote or ask about technical support for your upcoming event — we will respond promptly.",
+        ct_box_t: "MICE PLUS Contact",
+        ct_box_s: "Reach out anytime by email or phone.",
+        ct_email_l: "Email (Inquiry)",
+        ct_copy: "Copy",
+        ct_copied: "Copied!",
+        ct_tel_l: "Phone (Tel)",
+        ct_addr_l: "Address",
+        f_name_l: "Company / Name *",
+        f_name_ph: "e.g., Jane Doe / ABC Events",
+        f_phone_l: "Phone",
+        f_phone_ph: "e.g., +82-10-1234-5678",
+        f_email_l: "Reply Email *",
+        f_event_l: "Event Date / Venue",
+        f_event_ph: "e.g., March 10, 2027 / COEX Seoul",
+        f_msg_l: "Message *",
+        f_msg_ph: "Please share required equipment, estimated quantities, and event dates.",
+        f_submit: "Send Email to zizi1205@miceplus.co.kr",
+        f_note: "Clicking the button opens your default mail app pre-filled with your inquiry. If your mail app does not open, please copy the email address on the left and send directly.",
+        f_status: "Opening your mail app. If it does not open, please email zizi1205@miceplus.co.kr directly.",
+        footer_name: "MICE PLUS Co., Ltd.",
+        footer_copy: "© 2027 MICE PLUS. All rights reserved. · Business Reg. 406-87-03002",
+        badge_suffix: "",
+        mail_prefix: "[Website Inquiry] "
+      },
+      ko: {
+        nav_about: "회사소개",
+        nav_services: "사업영역",
+        nav_strength: "강점",
+        nav_equipment: "주요장비",
+        nav_history: "주요실적",
+        nav_contact: "문의하기",
+        hero_sub: "주식회사 마이스플러스 (MICE PLUS)",
+        hero_desc: "국제회의·컨벤션·전시·기업행사를 위한 IT &amp; AV 장비 렌탈과 현장 기술 지원을 원스톱으로 제공합니다.<br />1일 단기 행사부터 최대 2년 장기 프로젝트까지 최적의 시스템을 제안합니다.",
+        hero_cta1: "문의사항 메일 보내기",
+        hero_cta2: "사업영역 살펴보기",
+        about_title: "회사 소개",
+        about_lead: "<strong>MICE PLUS</strong>는 회의(Meeting), 포상관광(Incentive), 컨벤션(Convention), 전시(Exhibition) 산업에 특화된 IT 및 시청각(AV) 장비 전문 렌탈 기업입니다. 노트북·PC·태블릿 등 IT 기기부터 대형 프로젝터, 중계·방송, 동시통역, 음향, 조명까지 행사 현장에 필요한 모든 시스템을 한 번에 지원합니다.",
+        info_company_k: "회사명",
+        info_company_v: "주식회사 마이스플러스 (MICE PLUS)",
+        info_ceo_k: "대표이사",
+        info_ceo_v: "허상문 (SANG-MOON HEO)",
+        info_est_k: "설립",
+        info_est_v: "2016년 1월 4일 (법인 전환 2023.09)",
+        info_tel_k: "대표번호",
+        info_email_k: "이메일",
+        info_addr_k: "주소",
+        info_addr_v: "경기 남양주시 진건읍 진건오남로390번길 58 (12129)",
+        srv_title: "사업 영역 · One-Stop Rental Service",
+        srv_sub: "행사의 규모와 목적에 맞춰 장비 선정부터 설치, 현장 운영, 철수까지 책임지고 지원합니다.",
+        srv1_t: "IT 장비 렌탈",
+        srv1_d: "노트북, 맥북 프로, 데스크톱, 워크스테이션, 태블릿 PC, A4 레이저·A3 컬러 프린터 등 행사 사무·등록 환경 구축",
+        srv2_t: "영상 · LED 시스템",
+        srv2_d: "30,000 / 20,000 / 16,000 ANSI 고안시 프로젝터, 대형 스크린, LED 전광판·배너, LED TV, 심리스·와이드 스위처",
+        srv3_t: "중계 · 방송 · 웨비나",
+        srv3_d: "전문 방송 카메라, 6mm 캠코더, 지미집(Jimi Jib), 고화질 라이브 스위처, 브릿지 영상 제작 및 온·오프라인 하이브리드 송출",
+        srv4_t: "동시통역 장비",
+        srv4_d: "국제회의용 적외선(IR) 디지털 동시통역 시스템(Bosch Integrus), 통역 부스 및 수신기 일체",
+        srv5_t: "조명 시스템",
+        srv5_d: "무빙헤드·LED 등 무대 및 컨퍼런스 연출 조명, 현장 분위기에 맞춘 정밀 컨트롤",
+        srv6_t: "음향 · 회의 시스템",
+        srv6_d: "델리게이트(Delegate) 마이크 시스템, 메인 음향 콘솔, 큐라이트(Cue Light) 등 안정적인 회의 진행 지원",
+        str_title: "핵심 강점",
+        str1_t: "검증된 전문성",
+        str1_d: "대형 국제회의·전시 현장에서 10년 이상 경력을 쌓은 전문 엔지니어가 안정적으로 시스템을 운영합니다.",
+        str2_t: "유연한 현장 대응",
+        str2_d: "행사의 규모, 장소, 돌발 변수에 상관없이 현장 상황과 참가자 니즈에 맞춘 최적의 구성을 제공합니다.",
+        str3_t: "최신 장비 라인업",
+        str3_d: "성공적인 행사 연출을 위해 지속적인 장비 관리와 업그레이드로 최상의 컨디션을 유지합니다.",
+        eq_title: "주요 보유 장비",
+        eq1_t: "고안시 프로젝터 · 영상",
+        eq1_d: "30,000 / 20,000 / 16,000 ANSI 프로젝터, 대형 스크린, LED TV, 스위처",
+        eq2_t: "중계 · 라이브 스위처",
+        eq2_d: "고화질 라이브 스위처, 방송용 카메라, 캠코더, 지미집",
+        eq3_t: "동시통역 시스템",
+        eq3_d: "Bosch Integrus 디지털 송신기·라디에이터·리시버·통역 데스크",
+        eq4_t: "무대 · 연출 조명",
+        eq4_d: "무빙헤드 조명 등 컨퍼런스·갈라디너 맞춤 조명",
+        eq5_t: "음향 · 회의 콘솔",
+        eq5_d: "디지털 믹싱 콘솔, 델리게이트 마이크, 큐라이트 시스템",
+        eq6_t: "IT · 사무 장비",
+        eq6_d: "노트북, 맥북 프로, 데스크톱, A4/A3 프린터 일체",
+        led_t: "LED 배너 (600 × 2000mm)",
+        led_1: "단독 사용부터 최대 6장 연결 구성",
+        led_2: "JPG · 동영상 재생 및 화면 분할 동시 송출",
+        led_3: "시간대별 재생목록 스케줄 변경 가능",
+        led_4: "친환경 회의를 위한 X배너 대체 솔루션",
+        led_5: "협소한 공간에도 간편한 LED 스크린 구현",
+        led_6: "기존 대형 LED 대비 합리적인 구축 비용",
+        pf_title: "주요 수행 실적",
+        pf_sub: "2016년부터 2022년까지 국내외 국제회의·포럼·박람회·하이브리드 행사에서 MICE PLUS의 시스템을 운영했습니다. 연도 버튼을 눌러 상세 실적을 확인해 보세요.",
+        st1_l: "누적 수행 실적",
+        st2_l: "주요 행사 프로젝트",
+        st3_n: "해외 3개국+",
+        st3_l: "페루 · UAE · 미국 등",
+        st4_l: "온·오프라인 실시간 중계",
+        tab_all: "전체 보기",
+        yh_2022: "2022년 주요 실적",
+        yh_2021: "2021년 주요 실적",
+        yh_2020: "2020년 주요 실적",
+        yh_2019: "2019년 주요 실적",
+        yh_2018: "2018년 주요 실적",
+        yh_2017: "2017년 주요 실적",
+        yh_2016: "2016년 주요 실적",
+        gal1_s: "국방부 · 서울 드래곤시티 호텔 · 2022.07",
+        gal2_t: "항공우주포럼 & 수출상담회",
+        gal2_s: "오프라인 · 라이브 중계 지원 · 2022.10",
+        gal3_t: "경기도 글로벌스타트업 육성 성과보고회",
+        gal3_s: "경기도 · 판교 스타트업캠퍼스 · 2022.12",
+        gal4_t: "제8회 환황해포럼",
+        gal4_s: "충청남도 · 보령 머드테마파크 · 2022.08",
+        gal5_s: "한중일 3국협력사무국 · 하이브리드 · 2022.02",
+        gal6_t: "국제회의 · 컨벤션 현장",
+        gal6_s: "IT & AV 통합 시스템 운영",
+        ct_title: "문의사항 메일 보내기",
+        ct_sub: "장비 견적, 행사 기술 지원 등 궁금한 내용을 남겨 주시면 빠르게 회신드리겠습니다.",
+        ct_box_t: "MICE PLUS 문의처",
+        ct_box_s: "메일 또는 전화로 편하게 연락 주세요.",
+        ct_email_l: "이메일 (Inquiry)",
+        ct_copy: "복사",
+        ct_copied: "복사됨!",
+        ct_tel_l: "대표전화 (Tel)",
+        ct_addr_l: "주소 (Address)",
+        f_name_l: "회사명 / 성함 *",
+        f_name_ph: "예: 홍길동 / OO기획",
+        f_phone_l: "연락처",
+        f_phone_ph: "예: 010-1234-5678",
+        f_email_l: "회신 이메일 *",
+        f_event_l: "행사 일정 / 장소",
+        f_event_ph: "예: 2027년 3월 10일 / 코엑스",
+        f_msg_l: "문의 내용 *",
+        f_msg_ph: "필요한 장비, 대략적인 수량, 기간 등을 적어 주세요.",
+        f_submit: "zizi1205@miceplus.co.kr로 메일 보내기",
+        f_note: "버튼을 누르면 사용 중인 메일 앱이 작성 내용이 채워진 상태로 열립니다. 메일 앱이 열리지 않는 경우 왼쪽 이메일 주소를 복사해 보내 주세요.",
+        f_status: "메일 앱을 열고 있습니다. 열리지 않으면 zizi1205@miceplus.co.kr로 직접 보내 주세요.",
+        footer_name: "주식회사 마이스플러스 (MICE PLUS)",
+        footer_copy: "© 2027 MICE PLUS. All rights reserved. · 사업자등록번호 406-87-03002",
+        badge_suffix: "건",
+        mail_prefix: "[홈페이지 문의] "
+      }
+    };
+
     const yearTabs = document.querySelectorAll(".year-tab");
     const yearPanels = document.querySelectorAll(".year-panel");
-    // Dynamically update tab badge counts from rendered tags
-    yearTabs.forEach((tab) => {
-      const yr = tab.dataset.year;
-      if (yr === "all") return;
-      const panel = document.querySelector(`.year-panel[data-panel="${yr}"]`);
-      if (!panel) return;
-      const count = panel.querySelectorAll(".tag").length;
-      const span = tab.querySelector("span");
-      const badge = panel.querySelector(".year-heading .badge");
-      if (span) span.textContent = count;
-      if (badge) badge.textContent = `${count}건`;
+    const langBtns = document.querySelectorAll(".lang-btn");
+
+    function updateYearCounts(lang) {
+      const suffix = I18N[lang].badge_suffix;
+      yearTabs.forEach((tab) => {
+        const yr = tab.dataset.year;
+        if (yr === "all") return;
+        const panel = document.querySelector(`.year-panel[data-panel="${yr}"]`);
+        if (!panel) return;
+        const count = panel.querySelectorAll(".tag").length;
+        const span = tab.querySelector("span");
+        const badge = panel.querySelector(".year-heading .badge");
+        if (span) span.textContent = count;
+        if (badge) badge.textContent = `${count}${suffix}`;
+      });
+    }
+
+    let currentLang = "en";
+    function setLang(lang) {
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (dict[key] !== undefined) el.placeholder = dict[key];
+      });
+      langBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      updateYearCounts(lang);
+      try { localStorage.setItem("miceplus_lang", lang); } catch {}
+    }
+
+    // Default to English unless ?lang=ko or saved preference exists
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    let initialLang = "en";
+    if (urlLang === "ko" || urlLang === "en") {
+      initialLang = urlLang;
+    } else {
+      try {
+        const saved = localStorage.getItem("miceplus_lang");
+        if (saved === "ko" || saved === "en") initialLang = saved;
+      } catch {}
+    }
+    setLang(initialLang);
+
+    langBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
     });
+
     yearTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.year;
@@ -1332,10 +1658,9 @@
 
     document.getElementById("copyEmail").addEventListener("click", async () => {
       const btn = document.getElementById("copyEmail");
+      const dict = I18N[currentLang];
       try {
         await navigator.clipboard.writeText(TARGET_EMAIL);
-        btn.textContent = "복사됨!";
-        setTimeout(() => (btn.textContent = "복사"), 1800);
       } catch {
         const input = document.createElement("input");
         input.value = TARGET_EMAIL;
@@ -1343,34 +1668,45 @@
         input.select();
         document.execCommand("copy");
         document.body.removeChild(input);
-        btn.textContent = "복사됨!";
-        setTimeout(() => (btn.textContent = "복사"), 1800);
       }
+      btn.textContent = dict.ct_copied;
+      setTimeout(() => (btn.textContent = dict.ct_copy), 1800);
     });
 
     document.getElementById("inquiryForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const dict = I18N[currentLang];
       const name = document.getElementById("senderName").value.trim();
       const phone = document.getElementById("senderPhone").value.trim();
       const email = document.getElementById("senderEmail").value.trim();
       const eventInfo = document.getElementById("eventDate").value.trim();
       const message = document.getElementById("message").value.trim();
 
-      const subject = `[홈페이지 문의] ${name}`;
-      const body = [
-        `회사명/성함: ${name}`,
-        `연락처: ${phone || "-"}`,
-        `회신 이메일: ${email}`,
-        `행사 일정/장소: ${eventInfo || "-"}`,
-        "",
-        "[문의 내용]",
-        message
-      ].join("\n");
+      const subject = `${dict.mail_prefix}${name}`;
+      const body = currentLang === "ko"
+        ? [
+            `회사명/성함: ${name}`,
+            `연락처: ${phone || "-"}`,
+            `회신 이메일: ${email}`,
+            `행사 일정/장소: ${eventInfo || "-"}`,
+            "",
+            "[문의 내용]",
+            message
+          ].join("\n")
+        : [
+            `Company / Name: ${name}`,
+            `Phone: ${phone || "-"}`,
+            `Reply Email: ${email}`,
+            `Event Date / Venue: ${eventInfo || "-"}`,
+            "",
+            "[Message]",
+            message
+          ].join("\n");
 
       const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const status = document.getElementById("formStatus");
       status.style.display = "block";
-      status.textContent = "메일 앱을 열고 있습니다. 열리지 않으면 zizi1205@miceplus.co.kr로 직접 보내 주세요.";
+      status.textContent = dict.f_status;
       window.location.href = mailtoUrl;
     });
   </script>
